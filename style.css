@@ -1,0 +1,421 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+min-height: 100vh;
+background:
+  radial-gradient(circle at 50% 45%, rgba(0, 170, 255, 0.12), transparent 32%),
+  #050510;
+display: flex;
+justify-content: center;
+align-items: center;
+font-family: Arial, sans-serif;
+color: white;
+overflow: hidden;
+}
+
+.watch-container {
+padding: 15px;
+border-radius: 55px;
+background: linear-gradient(145deg, #222, #050505);
+box-shadow: 0 0 40px #0077ff55;
+animation: containerFloat 5s ease-in-out infinite;
+}
+
+.watch {
+width: 290px;
+height: 380px;
+border-radius: 58px;
+border: 3px solid #00aaff;
+background: linear-gradient(145deg, #17172d, #050510);
+padding: 22px;
+text-align: center;
+box-shadow: 0 0 25px #0088ff;
+transition: 0.5s;
+animation: watchFloat 6s ease-in-out infinite;
+}
+
+.top {
+display: flex;
+justify-content: space-between;
+font-size: 11px;
+letter-spacing: 2px;
+color: #00c8ff;
+}
+
+.battery {
+display: flex;
+align-items: center;
+gap: 5px;
+}
+
+.battery i {
+width: 7px;
+height: 7px;
+border-radius: 50%;
+background: #00ff99;
+box-shadow: 0 0 8px #00ff99;
+animation: batteryPulse 1.8s ease-in-out infinite;
+}
+
+.clock-face {
+position: relative;
+width: 246px;
+height: 246px;
+margin: 14px auto 10px;
+border: 2px solid rgba(0, 200, 255, 0.5);
+border-radius: 50%;
+background:
+  radial-gradient(circle, rgba(0, 200, 255, 0.07) 0 42%, transparent 43%),
+  radial-gradient(circle, #101128 0 68%, #080819 69%);
+box-shadow:
+  inset 0 0 25px rgba(0, 170, 255, 0.12),
+  0 0 18px rgba(0, 170, 255, 0.12);
+overflow: hidden;
+isolation: isolate;
+}
+
+.clock-face::before {
+content: "";
+position: absolute;
+inset: 8px;
+border-radius: 50%;
+background: conic-gradient(
+  from 0deg,
+  transparent 0deg,
+  transparent 300deg,
+  rgba(0, 217, 255, 0.12) 335deg,
+  rgba(255, 255, 255, 0.32) 360deg
+);
+animation: faceSweep 8s linear infinite;
+z-index: -1;
+}
+
+.clock-face::after {
+content: "";
+position: absolute;
+inset: 50%;
+width: 190%;
+height: 2px;
+background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.25), transparent);
+transform-origin: 0 50%;
+animation: crossScan 5s ease-in-out infinite;
+z-index: 1;
+pointer-events: none;
+}
+
+.ticks {
+position: absolute;
+inset: 0;
+border-radius: 50%;
+}
+
+.tick {
+position: absolute;
+left: 50%;
+top: 50%;
+width: 1px;
+height: 9px;
+background: rgba(255, 255, 255, 0.55);
+transform-origin: 50% 0;
+}
+
+.tick.major {
+width: 2px;
+height: 13px;
+background: #00d9ff;
+box-shadow: 0 0 5px #00d9ff;
+animation: tickGlow 2s ease-in-out infinite;
+animation-delay: var(--delay, 0s);
+}
+
+.orbit-ring {
+position: absolute;
+left: 50%;
+top: 50%;
+width: 180px;
+height: 180px;
+margin: -90px 0 0 -90px;
+border: 1px dashed rgba(0, 217, 255, 0.25);
+border-radius: 50%;
+animation: orbitSpin 14s linear infinite;
+z-index: 2;
+pointer-events: none;
+}
+
+.orbit-dot {
+position: absolute;
+left: 50%;
+top: -4px;
+width: 8px;
+height: 8px;
+margin-left: -4px;
+border-radius: 50%;
+background: #ff74ae;
+box-shadow: 0 0 10px #ff2d86, 0 0 18px #ff2d86;
+}
+
+.sweep {
+position: absolute;
+left: 50%;
+top: 50%;
+width: 96px;
+height: 96px;
+border-radius: 100% 0 0 0;
+background: linear-gradient(135deg, rgba(0, 217, 255, 0.12), transparent 65%);
+transform-origin: 0 0;
+animation: radarSweep 4s linear infinite;
+z-index: 1;
+pointer-events: none;
+}
+
+.hand {
+position: absolute;
+left: 50%;
+bottom: 50%;
+transform-origin: 50% 100%;
+border-radius: 10px;
+z-index: 3;
+}
+
+.hour-hand {
+width: 7px;
+height: 58px;
+margin-left: -3.5px;
+background: #ffffff;
+box-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+}
+
+.minute-hand {
+width: 5px;
+height: 78px;
+margin-left: -2.5px;
+background: #00d9ff;
+box-shadow: 0 0 8px #00aaff;
+}
+
+.second-hand {
+width: 2px;
+height: 90px;
+margin-left: -1px;
+background: #ff2d86;
+box-shadow: 0 0 7px #ff2d86;
+z-index: 4;
+}
+
+.second-hand::after {
+content: "";
+position: absolute;
+left: -3px;
+bottom: -10px;
+width: 8px;
+height: 20px;
+border-radius: 8px;
+background: inherit;
+opacity: 0.65;
+}
+
+.center-pin {
+position: absolute;
+left: 50%;
+top: 50%;
+width: 13px;
+height: 13px;
+border-radius: 50%;
+background: #ff2d86;
+border: 3px solid #ffffff;
+transform: translate(-50%, -50%);
+z-index: 5;
+box-shadow: 0 0 10px #ff2d86;
+}
+
+.clock-data {
+position: absolute;
+left: 50%;
+bottom: 42px;
+transform: translateX(-50%);
+z-index: 2;
+white-space: nowrap;
+}
+
+.date {
+font-size: 11px;
+color: #aaa;
+margin-bottom: 2px;
+}
+
+.time {
+font-size: 27px;
+font-weight: bold;
+color: #00d9ff;
+text-shadow: 0 0 12px #00aaff;
+animation: textBreathe 3s ease-in-out infinite;
+}
+
+.seconds {
+font-size: 13px;
+color: #ff84b7;
+}
+
+.bottom {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 6px;
+padding: 0 4px;
+}
+
+.weather {
+font-size: 14px;
+}
+
+.weather strong {
+color: #00d9ff;
+}
+
+button {
+background: transparent;
+border: 1px solid #00c8ff;
+color: #00c8ff;
+padding: 9px 15px;
+border-radius: 20px;
+cursor: pointer;
+font-size: 10px;
+letter-spacing: 1px;
+position: relative;
+overflow: hidden;
+transition: 0.25s;
+}
+
+button:hover {
+background: #00c8ff;
+color: black;
+box-shadow: 0 0 18px rgba(0, 200, 255, 0.55);
+transform: translateY(-2px);
+}
+
+button:active {
+transform: scale(0.92);
+}
+
+.watch.dial-neon .clock-face {
+border: 3px double var(--accent, #00aaff);
+background:
+  radial-gradient(circle, rgba(0, 217, 255, 0.16), transparent 43%),
+  repeating-radial-gradient(circle, #11112a 0 12px, #090919 13px 17px);
+}
+
+.watch.dial-holo .clock-face {
+border: 2px solid rgba(255, 255, 255, 0.7);
+background:
+  conic-gradient(from 45deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(0, 217, 255, 0.16),
+    rgba(255, 45, 134, 0.12),
+    rgba(255, 255, 255, 0.12));
+box-shadow: inset 0 0 35px rgba(255, 255, 255, 0.12), 0 0 22px var(--glow, #0088ff);
+}
+
+.watch.dial-stealth .clock-face {
+border: 2px solid #1f2937;
+background:
+  radial-gradient(circle, #111827 0 16%, transparent 17%),
+  radial-gradient(circle, #05070c 0 72%, #0b1220 73%);
+box-shadow: inset 0 0 35px #000, 0 0 12px rgba(148, 163, 184, 0.18);
+}
+
+.watch.dial-stealth .tick {
+background: #64748b;
+}
+
+.watch.dial-solar .clock-face {
+border: 3px solid var(--accent, #00aaff);
+background:
+  radial-gradient(circle at center, transparent 0 23%, rgba(255, 255, 255, 0.08) 24% 25%, transparent 26%),
+  repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.07) 0 3deg, transparent 3deg 15deg),
+  radial-gradient(circle, #15152b, #050510);
+}
+
+.watch.dial-classic .clock-face {
+border: 5px ridge var(--accent, #00aaff);
+background:
+  radial-gradient(circle at 50% 45%, #f8fafc 0 2%, transparent 3%),
+  radial-gradient(circle, #e8edf5 0 68%, #b9c2d0 69%);
+box-shadow: inset 0 0 18px #64748b, 0 0 20px var(--glow, #0088ff);
+}
+
+.watch.dial-classic .hour-hand,
+.watch.dial-classic .minute-hand {
+background: #172033;
+box-shadow: none;
+}
+
+.watch.dial-classic .tick,
+.watch.dial-classic .tick.major {
+background: #334155;
+box-shadow: none;
+}
+
+.watch.theme-flash {
+animation: themeFlash 0.7s ease, watchFloat 6s ease-in-out 0.7s infinite;
+}
+
+@keyframes watchFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(0.4deg); }
+}
+
+@keyframes containerFloat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+}
+
+@keyframes batteryPulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes faceSweep {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes crossScan {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0deg); opacity: 0; }
+  20% { opacity: 1; }
+  70% { opacity: 0.35; }
+  100% { transform: translate(-50%, -50%) rotate(180deg); opacity: 0; }
+}
+
+@keyframes tickGlow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; box-shadow: 0 0 9px currentColor; }
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes radarSweep {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes textBreathe {
+  0%, 100% { filter: brightness(0.85); }
+  50% { filter: brightness(1.25); }
+}
+
+@keyframes themeFlash {
+  0% { filter: brightness(1); }
+  35% { filter: brightness(1.8); }
+  100% { filter: brightness(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEXORA Smart Watch</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="watch-container">
+
+<main class="watch" aria-label="NEXORA smart watch">
+  <header class="top">
+    <span>NEXORA</span>
+    <span class="battery"><i></i> 100%</span>
+  </header>
+
+  <div class="clock-face" aria-label="Analog clock">
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
+    <div class="orbit-ring" aria-hidden="true">
+      <span class="orbit-dot"></span>
+    </div>
+    <div class="sweep" aria-hidden="true"></div>
+
+    <div class="hand hour-hand" id="hourHand"></div>
+    <div class="hand minute-hand" id="minuteHand"></div>
+    <div class="hand second-hand" id="secondHand"></div>
+    <div class="center-pin"></div>
+
+    <div class="clock-data">
+      <div class="date" id="date"></div>
+      <div class="time" id="time">00:00</div>
+      <div class="seconds" id="seconds">00</div>
+    </div>
+  </div>
+
+  <footer class="bottom">
+    <span class="weather">☀️ <strong>28°C</strong></span>
+    <button type="button" id="styleButton">STYLE</button>
+    <button type="button" id="themeButton">THEME</button>
+  </footer>
+</main>
+
+</div>
+
+<script src="ss.js"></script>
+
+</body>
+</html>
